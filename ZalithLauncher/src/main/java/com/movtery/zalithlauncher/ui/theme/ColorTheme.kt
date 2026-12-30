@@ -1,5 +1,6 @@
 /*
- * Zalith Launcher 2
+ * Cosmic Launcher
+ * Modified from Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,6 +21,8 @@ package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+// All 7 slots are set to Cosmic purple in Color.kt.
+// Field and enum names stay the same because other files use them.
 data class ColorTheme(
     val embermire: Color,
     val velvetRose: Color,
