@@ -1,5 +1,6 @@
 /*
- * Zalith Launcher 2
+ * Cosmic Launcher
+ * Modified from Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,5 +20,27 @@
 package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.FontFamily
 
-val AppTypography = Typography()
+// To use a pixel font, change only this line
+private val CosmicFont: FontFamily = FontFamily.Monospace
+
+private val base = Typography()
+
+val AppTypography = Typography(
+    displayLarge = base.displayLarge.copy(fontFamily = CosmicFont),
+    displayMedium = base.displayMedium.copy(fontFamily = CosmicFont),
+    displaySmall = base.displaySmall.copy(fontFamily = CosmicFont),
+    headlineLarge = base.headlineLarge.copy(fontFamily = CosmicFont),
+    headlineMedium = base.headlineMedium.copy(fontFamily = CosmicFont),
+    headlineSmall = base.headlineSmall.copy(fontFamily = CosmicFont),
+    titleLarge = base.titleLarge.copy(fontFamily = CosmicFont),
+    titleMedium = base.titleMedium.copy(fontFamily = CosmicFont),
+    titleSmall = base.titleSmall.copy(fontFamily = CosmicFont),
+    bodyLarge = base.bodyLarge.copy(fontFamily = CosmicFont),
+    bodyMedium = base.bodyMedium.copy(fontFamily = CosmicFont),
+    bodySmall = base.bodySmall.copy(fontFamily = CosmicFont),
+    labelLarge = base.labelLarge.copy(fontFamily = CosmicFont),
+    labelMedium = base.labelMedium.copy(fontFamily = CosmicFont),
+    labelSmall = base.labelSmall.copy(fontFamily = CosmicFont),
+)
