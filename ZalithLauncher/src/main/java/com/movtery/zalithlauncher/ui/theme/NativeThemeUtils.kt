@@ -1,5 +1,6 @@
 /*
- * Zalith Launcher 2
+ * Cosmic Launcher
+ * Modified from Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -18,23 +19,17 @@
 
 package com.movtery.zalithlauncher.ui.theme
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.drawable.RippleDrawable
-import android.os.Build
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.color.utilities.CorePalette
-import com.google.android.material.color.utilities.DynamicScheme
-import com.google.android.material.color.utilities.Hct
-import com.google.android.material.color.utilities.Variant
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.DarkMode
@@ -92,129 +87,85 @@ fun isDarkTheme(context: Context): Boolean {
 }
 
 /**
- * 从当前主题设置生成原生主题配色调色板
+ * Cosmic Launcher: fixed Purple + Black + White scheme (same values as Color.kt)
  */
 fun getColorScheme(context: Context): NativeColorScheme {
-    val darkTheme = isDarkTheme(context)
-    val seedColor = getSeedColor(context, darkTheme)
-    return buildColorScheme(seedColor, darkTheme)
+    return if (isDarkTheme(context)) cosmicDark else cosmicLight
 }
 
-@SuppressLint("RestrictedApi")
-private fun buildColorScheme(seedColor: Int, darkTheme: Boolean): NativeColorScheme {
-    val palettes = CorePalette.of(seedColor)
+private val cosmicDark = NativeColorScheme(
+    primary = Color(0xFFB388FF),
+    onPrimary = Color(0xFF1E0052),
+    primaryContainer = Color(0xFF5B21B6),
+    onPrimaryContainer = Color(0xFFFFFFFF),
+    secondary = Color(0xFFCDB8FF),
+    onSecondary = Color(0xFF2A1656),
+    secondaryContainer = Color(0xFF3B2467),
+    onSecondaryContainer = Color(0xFFEFE6FF),
+    tertiary = Color(0xFFE1A6FF),
+    onTertiary = Color(0xFF3D0058),
+    tertiaryContainer = Color(0xFF6A1B8A),
+    onTertiaryContainer = Color(0xFFFFFFFF),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    background = Color(0xFF000000),
+    onBackground = Color(0xFFFFFFFF),
+    surface = Color(0xFF000000),
+    onSurface = Color(0xFFFFFFFF),
+    surfaceVariant = Color(0xFF2B2138),
+    onSurfaceVariant = Color(0xFFD6CBE6),
+    outline = Color(0xFF9A8DB0),
+    outlineVariant = Color(0xFF463A59),
+    inverseSurface = Color(0xFFFFFFFF),
+    inverseOnSurface = Color(0xFF1A1224),
+    inversePrimary = Color(0xFF6A1FD0),
+    surfaceDim = Color(0xFF000000),
+    surfaceBright = Color(0xFF352B45),
+    surfaceContainerLowest = Color(0xFF000000),
+    surfaceContainerLow = Color(0xFF0C0812),
+    surfaceContainer = Color(0xFF130D1C),
+    surfaceContainerHigh = Color(0xFF1C1429),
+    surfaceContainerHighest = Color(0xFF261C36),
+)
 
-    val scheme = DynamicScheme(
-        Hct.fromInt(seedColor),
-        Variant.TONAL_SPOT,
-        darkTheme,
-        0.0,
-        palettes.a1,
-        palettes.a2,
-        palettes.a3,
-        palettes.n1,
-        palettes.n2
-    )
-
-    val hctNeutral = Hct.fromInt(scheme.surface)
-    val surfaceDim: Int
-    val surfaceBright: Int
-    val surfaceContainerLowest: Int
-    val surfaceContainerLow: Int
-    val surfaceContainer: Int
-    val surfaceContainerHigh: Int
-    val surfaceContainerHighest: Int
-
-    if (darkTheme) {
-        surfaceDim = Hct.from(hctNeutral.hue, hctNeutral.chroma, 6.0).toInt()
-        surfaceBright = Hct.from(hctNeutral.hue, hctNeutral.chroma, 24.0).toInt()
-        surfaceContainerLowest = Hct.from(hctNeutral.hue, hctNeutral.chroma, 4.0).toInt()
-        surfaceContainerLow = Hct.from(hctNeutral.hue, hctNeutral.chroma, 10.0).toInt()
-        surfaceContainer = Hct.from(hctNeutral.hue, hctNeutral.chroma, 12.0).toInt()
-        surfaceContainerHigh = Hct.from(hctNeutral.hue, hctNeutral.chroma, 17.0).toInt()
-        surfaceContainerHighest = Hct.from(hctNeutral.hue, hctNeutral.chroma, 22.0).toInt()
-    } else {
-        surfaceDim = Hct.from(hctNeutral.hue, hctNeutral.chroma, 87.0).toInt()
-        surfaceBright = Hct.from(hctNeutral.hue, hctNeutral.chroma, 98.0).toInt()
-        surfaceContainerLowest = Hct.from(hctNeutral.hue, hctNeutral.chroma, 100.0).toInt()
-        surfaceContainerLow = Hct.from(hctNeutral.hue, hctNeutral.chroma, 96.0).toInt()
-        surfaceContainer = Hct.from(hctNeutral.hue, hctNeutral.chroma, 94.0).toInt()
-        surfaceContainerHigh = Hct.from(hctNeutral.hue, hctNeutral.chroma, 92.0).toInt()
-        surfaceContainerHighest = Hct.from(hctNeutral.hue, hctNeutral.chroma, 90.0).toInt()
-    }
-
-    return NativeColorScheme(
-        primary = Color(scheme.primary),
-        onPrimary = Color(scheme.onPrimary),
-        primaryContainer = Color(scheme.primaryContainer),
-        onPrimaryContainer = Color(scheme.onPrimaryContainer),
-        secondary = Color(scheme.secondary),
-        onSecondary = Color(scheme.onSecondary),
-        secondaryContainer = Color(scheme.secondaryContainer),
-        onSecondaryContainer = Color(scheme.onSecondaryContainer),
-        tertiary = Color(scheme.tertiary),
-        onTertiary = Color(scheme.onTertiary),
-        tertiaryContainer = Color(scheme.tertiaryContainer),
-        onTertiaryContainer = Color(scheme.onTertiaryContainer),
-        error = Color(scheme.error),
-        onError = Color(scheme.onError),
-        errorContainer = Color(scheme.errorContainer),
-        onErrorContainer = Color(scheme.onErrorContainer),
-        background = Color(scheme.background),
-        onBackground = Color(scheme.onBackground),
-        surface = Color(scheme.surface),
-        onSurface = Color(scheme.onSurface),
-        surfaceVariant = Color(scheme.surfaceVariant),
-        onSurfaceVariant = Color(scheme.onSurfaceVariant),
-        outline = Color(scheme.outline),
-        outlineVariant = Color(scheme.outlineVariant),
-        inverseSurface = Color(scheme.inverseSurface),
-        inverseOnSurface = Color(scheme.inverseOnSurface),
-        inversePrimary = Color(scheme.inversePrimary),
-        surfaceDim = Color(surfaceDim),
-        surfaceBright = Color(surfaceBright),
-        surfaceContainerLowest = Color(surfaceContainerLowest),
-        surfaceContainerLow = Color(surfaceContainerLow),
-        surfaceContainer = Color(surfaceContainer),
-        surfaceContainerHigh = Color(surfaceContainerHigh),
-        surfaceContainerHighest = Color(surfaceContainerHighest),
-    )
-}
-
-private fun getSeedColor(context: Context, darkTheme: Boolean): Int {
-    return when (LauncherSettings.launcherColorTheme.flow.value) {
-        ColorThemeType.DYNAMIC -> {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    if (darkTheme) {
-                        context.resources.getColor(android.R.color.system_primary_dark, context.theme)
-                    } else {
-                        context.resources.getColor(android.R.color.system_primary_light, context.theme)
-                    }
-                } else {
-                    context.resources.getColor(android.R.color.system_accent1_200, context.theme)
-                }
-            } else {
-                getPredefinedSeedColor(ColorThemeType.EMBERMIRE, darkTheme)
-            }
-        }
-        ColorThemeType.CUSTOM -> LauncherSettings.launcherCustomColor.flow.value
-        else -> getPredefinedSeedColor(LauncherSettings.launcherColorTheme.flow.value, darkTheme)
-    }
-}
-
-private fun getPredefinedSeedColor(theme: ColorThemeType, darkTheme: Boolean): Int {
-    return when (theme) {
-        ColorThemeType.EMBERMIRE -> if (darkTheme) 0xFFFFB598.toInt() else 0xFFA63A17.toInt()
-        ColorThemeType.VELVET_ROSE -> if (darkTheme) 0xFFF9B2D2.toInt() else 0xFF723D57.toInt()
-        ColorThemeType.MISTWAVE -> if (darkTheme) 0xFFCEF3F9.toInt() else 0xFF426469.toInt()
-        ColorThemeType.GLACIER -> if (darkTheme) 0xFF73D2FB.toInt() else 0xFF006684.toInt()
-        ColorThemeType.VERDANTFIELD -> if (darkTheme) 0xFFD2C972.toInt() else 0xFF676014.toInt()
-        ColorThemeType.URBAN_ASH -> if (darkTheme) 0xFFC7C6C6.toInt() else 0xFF5E5E5F.toInt()
-        ColorThemeType.VERDANT_DAWN -> if (darkTheme) 0xFF8ED88E.toInt() else 0xFF004814.toInt()
-        else -> 0xFFA63A17.toInt()
-    }
-}
+private val cosmicLight = NativeColorScheme(
+    primary = Color(0xFF6A1FD0),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE9DDFF),
+    onPrimaryContainer = Color(0xFF22005D),
+    secondary = Color(0xFF5E4B8B),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFEADDFF),
+    onSecondaryContainer = Color(0xFF1D0B45),
+    tertiary = Color(0xFF8E24AA),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFF7D8FF),
+    onTertiaryContainer = Color(0xFF320046),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+    background = Color(0xFFFFFFFF),
+    onBackground = Color(0xFF0D0814),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF0D0814),
+    surfaceVariant = Color(0xFFEDE4FA),
+    onSurfaceVariant = Color(0xFF494057),
+    outline = Color(0xFF7A6F8C),
+    outlineVariant = Color(0xFFCFC2E0),
+    inverseSurface = Color(0xFF1A1224),
+    inverseOnSurface = Color(0xFFFFFFFF),
+    inversePrimary = Color(0xFFB388FF),
+    surfaceDim = Color(0xFFDED7E8),
+    surfaceBright = Color(0xFFFFFFFF),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFAF6FF),
+    surfaceContainer = Color(0xFFF4EEFD),
+    surfaceContainerHigh = Color(0xFFEEE6FA),
+    surfaceContainerHighest = Color(0xFFE8DEF7),
+)
 
 fun MaterialAlertDialogBuilder.createThemed(): AlertDialog {
     val colors = getColorScheme(context)
