@@ -1,5 +1,6 @@
 /*
- * Zalith Launcher 2
+ * Cosmic Launcher
+ * Modified from Zalith Launcher 2
  * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,18 +20,16 @@
 package com.movtery.zalithlauncher.ui.theme
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.ui.components.influencedByBackgroundColor
 
 /** 应用整体背景的颜色 */
 @Composable
-fun backgroundColor(): Color = MaterialTheme.colorScheme.surfaceContainer
+fun backgroundColor(): Color = MaterialTheme.colorScheme.background
 @Composable
-fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
+fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onBackground
 
 /**
  * 卡片背景颜色
@@ -43,18 +42,18 @@ fun onBackgroundColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
 fun cardColor(
     influencedByBackground: Boolean = true
 ): Color = influencedByBackgroundColor(
-    color = MaterialTheme.colorScheme.surfaceBright,
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
     enabled = influencedByBackground
 )
 @Composable
 fun onCardColor(): Color = MaterialTheme.colorScheme.onSurface
 /**
- * 卡片顶部Title的背景颜色，半透明的surface
+ * 卡片顶部Title的背景颜色，半透明的紫色
  */
 @Composable
 fun cardTitleColor(
     alpha: Float = 0.5f
-): Color = MaterialTheme.colorScheme.surface.copy(alpha = alpha)
+): Color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = alpha)
 
 /**
  * 卡片上的Item的背景颜色
@@ -69,7 +68,7 @@ fun itemColor(
         color = if (isDark) {
             MaterialTheme.colorScheme.surfaceVariant
         } else {
-            MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp)
+            MaterialTheme.colorScheme.surfaceContainerLow
         },
         enabled = influencedByBackground
     )
